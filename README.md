@@ -1,58 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pub Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ezt a projektet egy iskolai beadandó feladat keretében készítettem.
+A kiindulási alapot a tanár által biztosított Laravel projekt adta.
 
-## About Laravel
+A feladat az italokhoz tartozó típusok és kiszerelések kezelésének
+megvalósítása volt. Készítettem hozzá egy egyszerű webes felületet is,
+hogy böngészőből is lehessen kezelni az adatokat.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Felhasznált technológiák
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP
+- Laravel 13
+- SQLite
+- HTML, CSS, JavaScript
+- Bootstrap 5
+- PHPUnit
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funkciók
 
-## Learning Laravel
+- Italok listázása
+- Típusok és kiszerelések hozzáadása, módosítása és törlése
+- Keresés az adatok között
+- Adatbázis-műveletek külön szervizekben
+- Műveletek naplózása külön fájlokba
+- Automatizált tesztek
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Telepítés
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+A futtatáshoz PHP 8.4.1 vagy újabb verzió és Composer szükséges.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/mact3gron/Pub-Manager.git
+cd Pub-Manager
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Windows PowerShellben:
 
-## Contributing
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+New-Item database/database.sqlite -ItemType File
+php artisan migrate --seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Webes felület
 
-## Code of Conduct
+A frontend a public/frontend könyvtárban található.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+A szerver elindítása után az alábbi címen érhető el:
 
-## Security Vulnerabilities
+http://127.0.0.1:8000/frontend/index.html
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Ha a szerver másik porton indul el, akkor a címben a portszámot
+annak megfelelően kell módosítani.
 
-## License
+## API végpontok
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- /api/drinks
+- /api/types
+- /api/packages
+
+## Tesztek futtatása
+
+```bash
+php artisan test
+```
+
+A fejlesztés során mind a 16 teszt sikeresen lefutott.
+
+## Eredeti projekt
+
+https://github.com/backend2026N/Pub
+
+## Készítette
+
+Farkas Tamás
