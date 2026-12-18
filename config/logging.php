@@ -164,6 +164,47 @@ return [
                 "ignoreEmptyContextAndExtra" => true,
             ],
         ],
+                // Típus felvétele
+        "type_create" => [
+            "driver" => "single",
+            "path" => storage_path("logs/type-create.log"),
+            "level" => "info",
+        ],
+
+        // Típus módosítása
+        "type_update" => [
+            "driver" => "single",
+            "path" => storage_path("logs/type-update.log"),
+            "level" => "info",
+        ],
+
+        // Típus törlése
+        "type_delete" => [
+            "driver" => "single",
+            "path" => storage_path("logs/type-delete.log"),
+            "level" => "info",
+        ],
+
+        // Kiszerelés felvétele
+        "package_create" => [
+            "driver" => "single",
+            "path" => storage_path("logs/package-create.log"),
+            "level" => "info",
+        ],
+
+        // Kiszerelés módosítása
+        "package_update" => [
+            "driver" => "single",
+            "path" => storage_path("logs/package-update.log"),
+            "level" => "info",
+        ],
+
+        // Kiszerelés törlése
+        "package_delete" => [
+            "driver" => "single",
+            "path" => storage_path("logs/package-delete.log"),
+            "level" => "info",
+        ],
     ],
 
 ];
